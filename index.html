@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fructify Cowork Kits — Pricing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f4;
+      color: #0D1B2A;
+    }
+
+    header {
+      background: #0D1B2A;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header img { height: 44px; }
+
+    header nav a {
+      color: #7CB342;
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0D1B2A 0%, #1a3a1a 100%);
+      color: white;
+      text-align: center;
+      padding: 72px 24px 56px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span { color: #7CB342; }
+
+    .hero p {
+      font-size: 18px;
+      color: #b0c4b0;
+      max-width: 580px;
+      margin: 0 auto 12px;
+      line-height: 1.6;
+    }
+
+    .hero .sub {
+      font-size: 14px;
+      color: #6B7280;
+      margin-top: 8px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: -32px auto 0;
+      padding: 0 24px 64px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #4A7C2E; }
+
+    .card.featured {
+      border-color: #4A7C2E;
+    }
+
+    .badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4A7C2E;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .tier-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4A7C2E;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0D1B2A;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: 800;
+      color: #0D1B2A;
+      line-height: 1;
+      margin: 16px 0 4px;
+    }
+
+    .price span {
+      font-size: 16px;
+      font-weight: 400;
+      color: #6B7280;
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: #6B7280;
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 20px 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      font-size: 14px;
+      color: #374151;
+      padding: 7px 0;
+      padding-left: 24px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #4A7C2E;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: #4A7C2E;
+      color: white;
+    }
+
+    .btn-outline {
+      border: 2px solid #0D1B2A;
+      color: #0D1B2A;
+    }
+
+    .btn-secondary {
+      background: #0D1B2A;
+      color: white;
+    }
+
+    .team-add-on {
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .team-card-left h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .team-card-left p {
+      font-size: 14px;
+      color: #6B7280;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .team-price {
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .faq {
+      background: #0D1B2A;
+      color: white;
+      padding: 64px 24px;
+    }
+
+    .faq-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq h2 {
+      font-size: 28px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .faq-item {
+      margin-bottom: 28px;
+      border-bottom: 1px solid #1f3a1f;
+      padding-bottom: 28px;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-item h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #7CB342;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      font-size: 14px;
+      color: #b0c4b0;
+      line-height: 1.7;
+    }
+
+    .cta-strip {
+      background: #4A7C2E;
+      color: white;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .cta-strip h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cta-strip p {
+      font-size: 15px;
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    .cta-strip a {
+      display: inline-block;
+      background: white;
+      color: #4A7C2E;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #0D1B2A;
+      color: #6B7280;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+
+    footer a { color: #4A7C2E; text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 26px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .team-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://raw.githubusercontent.com/FructifyMe/fructify-assets/main/newestlogolight-web.png" alt="Fructify LLC" />
+  <nav>
+    <a href="https://fructifyme.com">Home</a>
+    <a href="mailto:smilbury@fructifyme.com">Talk to Us</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>AI That Already Knows <span>Your Business</span></h1>
+  <p>Fructify kits give you a Claude assistant pre-loaded with your role, your voice, your tools, and your clients — ready to work in under 15 minutes.</p>
+  <p class="sub">No prompt engineering. No setup headaches. Just open it and go.</p>
+</div>
+
+<div class="pricing-grid">
+
+  <!-- Tier 1 -->
+  <div class="card">
+    <div class="tier-label">Tier 1 — Self-Service</div>
+    <h2>Segment Kit</h2>
+    <div class="price">$97 <span>one-time</span></div>
+    <div class="price-note">Download, set up in 15 min, done.</div>
+    <hr class="divider">
+    <ul class="feature-list">
+      <li>Pre-built for your industry or role</li>
+      <li>Brand voice & onboarding wizard</li>
+      <li>Outreach templates & prompts</li>
+      <li>Works with Claude Pro ($20/mo)</li>
+      <li>Free MCP connectors included</li>
+      <li>Setup guide + example prompts</li>
+    </ul>
+    <a href="https://buy.stripe.com/6oU6oGfzO5f45TJgW90oM02" class="btn btn-outline">Get Started — $97</a>
+  </div>
+
+  <!-- Tier 2 -->
+  <div class="card featured">
+    <div class="badge">Most Popular</div>
+    <div class="tier-label">Tier 2 — Done For You</div>
+    <h2>Custom Kit</h2>
+    <div class="price">$2,000 <span>one-time</span></div>
+    <div class="price-note">Or $3,000 for premium (includes Smartsheet build)</div>
+    <hr class="divider">
+    <ul class="feature-list">
+      <li>Fully personalized to your business</li>
+      <li>We interview you, research your market</li>
+      <li>Custom memory, brand voice & ICP</li>
+      <li>Real competitive intel & positioning</li>
+      <li>Outreach templates in your voice</li>
+      <li>Smartsheet CRM/pipeline (Premium)</li>
+      <li>Onboarding call + 2-week check-in</li>
+    </ul>
+    <a href="https://buy.stripe.com/7sYfZg3R6gXM95V8pD0oM03" class="btn btn-primary">Get Your Custom Kit — $2,000</a>
+    <a href="https://buy.stripe.com/28E00iafufTI2Hx9tH0oM04" class="btn btn-outline" style="margin-top:10px;">Premium (with Smartsheet) — $3,000</a>
+  </div>
+
+  <!-- Tier 3 -->
+  <div class="card">
+    <div class="tier-label">Tier 3 — Ongoing Partnership</div>
+    <h2>Monthly Retainer</h2>
+    <div class="price">$500 <span>/ month</span></div>
+    <div class="price-note">Or $1,000/mo for full service. 3-month minimum.</div>
+    <hr class="divider">
+    <ul class="feature-list">
+      <li>Custom kit included</li>
+      <li>Monthly skill & workflow updates</li>
+      <li>New connectors as your stack grows</li>
+      <li>Brand voice kept current</li>
+      <li>Priority support from Fructify</li>
+      <li>Quarterly strategy reviews</li>
+    </ul>
+    <a href="https://buy.stripe.com/dRm28qdrG6j83LB35j0oM05" class="btn btn-secondary">Start Retainer — $500/mo</a>
+    <a href="https://buy.stripe.com/dRmcN4gDSePE1DtgW90oM06" class="btn btn-outline" style="margin-top:10px;">Full Service — $1,000/mo</a>
+  </div>
+
+</div>
+
+<!-- Team Add-On -->
+<div class="team-add-on">
+  <div class="team-card">
+    <div class="team-card-left">
+      <h3>Team Add-On</h3>
+      <p>Multiple kits for the same company. Each person gets their own personalized assistant — shared brand voice and plugin across the team. Additional kits at 50% of Tier 2 price. Bulk pricing (5+ kits) available.</p>
+    </div>
+    <div>
+      <div class="team-price">50% off per seat</div>
+      <a href="mailto:smilbury@fructifyme.com" class="btn btn-primary" style="margin-top:12px; font-size:13px; padding:10px 20px;">Contact Us for Team Pricing</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq">
+  <div class="faq-inner">
+    <h2>Common Questions</h2>
+
+    <div class="faq-item">
+      <h4>What's actually in the kit?</h4>
+      <p>A zip file you point Claude Cowork at. It contains your memory file (Claude reads this every session — knows your name, role, company, tools), your brand voice doc, outreach templates, and setup instructions. For Tier 2, it also includes your ICP definition, competitive research, and custom prompts built from our interview with you.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>How long does setup take?</h4>
+      <p>Tier 1: about 15 minutes. You download, unzip, answer a few questions in the onboarding wizard, and you're live. Tier 2: We do the work. You have a kit in your inbox within a week of your intake call.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>Do I need to know how to prompt AI?</h4>
+      <p>No. That's the point. The kit is pre-configured so Claude already knows your business. You just talk to it like a person and it knows what to do.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>What's the difference between this and just using ChatGPT?</h4>
+      <p>ChatGPT starts from zero every session. No memory of your business, no context about your clients, no knowledge of your voice. A Fructify kit gives you an assistant that already knows all of that before you type your first message — and it stays consistent across every session.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>What do I need to get started?</h4>
+      <p>Claude Desktop (free download) and a Claude Pro subscription ($20/month from Anthropic). That's it for Tier 1. Tier 2 clients also get guidance on which optional connectors to add (Smartsheet, email, Stripe, etc.).</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <h2>Not sure which tier is right for you?</h2>
+  <p>Send us a message and we'll figure it out together — usually takes about 10 minutes.</p>
+  <a href="mailto:smilbury@fructifyme.com">Talk to Scott → smilbury@fructifyme.com</a>
+</div>
+
+<footer>
+  <p>© 2026 Fructify LLC &nbsp;·&nbsp; <a href="https://fructifyme.com">fructifyme.com</a> &nbsp;·&nbsp; Cultivate Growth. Engineer Success.</p>
+</footer>
+
+</body>
+</html>
